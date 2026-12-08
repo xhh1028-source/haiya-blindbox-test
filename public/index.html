@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>嗨呀·音遇｜众神来信001 · 测试服</title>
+<style>
+:root{--ink:#39304f;--muted:#80758e;--purple:#8c72b2;--purple2:#cab4dd;--line:#e9dff2;--cream:#fffaf3;--white:#fff;--gold:#b58e53}*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family: 'Microsoft YaHei','PingFang SC',Arial,sans-serif;background:radial-gradient(circle at 15% 5%,#f9e9ff 0%,transparent 35%),radial-gradient(circle at 85% 25%,#fff1d8 0%,transparent 35%),linear-gradient(145deg,#fbf6fd,#fffaf8);min-height:100vh}button,input{font:inherit}button{cursor:pointer}header{max-width:1100px;margin:auto;padding:28px 22px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:13px;letter-spacing:3px;color:#9b7d9a}.pill{border:1px solid #cfbda5;border-radius:30px;color:#a18257;padding:7px 13px;font-size:12px;background:#fffaf2}.wrap{max-width:1100px;margin:0 auto;padding:12px 22px 60px}.hero{text-align:center;padding:26px 10px 35px}.eyebrow{letter-spacing:4px;color:#a288a9;font-size:12px}.hero h1{font-family:Georgia,'Songti SC',serif;font-size:clamp(32px,6vw,54px);margin:12px 0;color:#5a466e;font-weight:500;letter-spacing:3px}.hero p{font-size:13px;color:var(--muted);letter-spacing:1px}.line{height:1px;background:linear-gradient(90deg,transparent,#d5bee7,transparent);margin:18px auto;width:70%}.tabs{display:flex;gap:8px;justify-content:center;margin:0 0 24px}.tab{border:1px solid #e2d4e9;background:#fff8;color:#8d7e9f;border-radius:30px;padding:10px 22px}.tab.active{color:white;background:#8f76ae;border-color:#8f76ae;box-shadow:0 7px 18px #9075b344}.view{display:none}.view.active{display:block}.layout{display:grid;grid-template-columns:minmax(260px,350px) 1fr;gap:20px;align-items:start}.panel{background:#ffffffcc;border:1px solid #e8dcea;border-radius:22px;padding:24px;box-shadow:0 13px 35px #8d70ac14;backdrop-filter:blur(8px)}h2{font-family:Georgia,'Songti SC',serif;font-size:20px;font-weight:500;margin:0 0 16px;color:#6f557f}.section-caption{color:#a28aaf;font-size:12px;letter-spacing:1px;margin:-8px 0 18px}.field{margin-bottom:13px}.field label{display:block;font-size:12px;color:#766682;margin:0 0 6px}.field input{width:100%;padding:12px 13px;border:1px solid #e6dcea;background:#fffcff;border-radius:10px;color:#54415f;outline:none}.field input:focus{border-color:#ab8fcb;box-shadow:0 0 0 3px #c9b5e833}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:none;border-radius:12px;padding:13px 16px;background:linear-gradient(110deg,#987db9,#8061a5);color:white;font-weight:600;box-shadow:0 6px 16px #795caa28}.btn:hover{filter:brightness(1.05)}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.secondary{background:#fff;border:1px solid #d7c8e6;color:#866ca2;box-shadow:none}.btn.wide{width:100%}.btn.small{padding:8px 12px;font-size:12px}.notice{border:1px solid #e5d9ec;background:#f9f2fc;border-radius:11px;padding:12px;color:#78638c;font-size:12px;line-height:1.8;margin-top:14px}.notice.warn{border-color:#efd6b9;background:#fff7e9;color:#a1743a}.notice.success{border-color:#bfdfd1;background:#f0fcf5;color:#3a8464}.hidden{display:none!important}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:17px}.stat{background:#f9f4fc;border-radius:12px;text-align:center;padding:13px 5px}.stat strong{font-size:24px;color:#725591;display:block}.stat span{font-size:11px;color:#9b89a7}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.cardbox{height:155px;border:1px solid #d7c7e5;border-radius:12px;background:linear-gradient(145deg,#f9efff,#f7e7f3 55%,#fff6e9);position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;color:#b69bc3;box-shadow:inset 0 0 0 6px #fff7}.cardbox:before{content:'';position:absolute;inset:9px;border:1px solid #dbc3df;border-radius:8px}.cardbox .symbol{font-size:36px;font-family:Georgia,serif;z-index:1;color:#af96bc}.cardbox .cardname{font-size:12px;letter-spacing:1px;z-index:1;color:#9479a3}.cardbox.secret{background:linear-gradient(150deg,#242133,#51435c,#282337);border-color:#6b596e;color:#d5bfdc;box-shadow:inset 0 0 0 6px #ffffff0d}.cardbox.secret:before{border-color:#a492aa6b}.cardbox.secret .symbol,.cardbox.secret .cardname{color:#f2e6ff}.cardbox.acquired{outline:2px solid #bca0da;outline-offset:2px}.cardbox .mark{position:absolute;right:8px;top:7px;font-size:10px;color:#896db0;z-index:2}.drawarea{text-align:center;border-top:1px solid #eee5f3;margin-top:22px;padding-top:22px}.drawbtn{padding:17px 65px;border-radius:100px;font-size:17px}.drawarea p{color:#a28cae;font-size:12px}.result{margin:20px auto 0;max-width:330px;background:#fff;border:1px solid #dbc8e7;padding:18px;border-radius:14px;box-shadow:0 8px 32px #b89dcb35}.result .big{font-size:45px;color:#977daf;margin:5px}.result h3{margin:7px 0;color:#6d5288}.result p{font-size:12px;color:#8c7a99;margin:3px 0}.history{margin-top:20px}.record{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #eee9f2;padding:9px 0;font-size:12px;color:#796d84}.record small{color:#9e8da8}.muted{color:#a18fac;font-size:12px}.adminwrap{max-width:700px;margin:auto}.info{background:#fff7e8;border:1px solid #efdbb9;color:#8d704a;border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.8;margin-bottom:18px}.adminlist{border-top:1px solid #eee4f3;margin-top:17px}.code{font-family:monospace;letter-spacing:.7px;font-weight:bold;color:#75568b}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.hint{font-size:11px;color:#9e8eaa;margin-top:7px;line-height:1.5}.foot{text-align:center;color:#a899b1;font-size:11px;margin-top:28px;line-height:1.8}@media(max-width:750px){.layout{grid-template-columns:1fr}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.cardbox{height:135px}.panel{padding:18px}.hero{padding:13px 2px 22px}.grid2{grid-template-columns:1fr 1fr}}@media(max-width:370px){.cards{gap:8px}.cardbox{height:115px}.cardbox .symbol{font-size:27px}.cardbox .cardname{font-size:10px}}
+.cardbox{height:auto;aspect-ratio:1.4;justify-content:flex-end;padding:0 0 3px}.cardbox:before{display:none}.cardbox .cardart{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cardbox .cardname{z-index:3;background:#ffffffd9;color:#3e3551;font-size:10px;line-height:1.25;width:100%;padding:4px 2px;text-align:center}.cardbox.secret .cardname{background:#31283bcf;color:white}.cardbox .mark{z-index:4;background:#fff9;padding:2px 4px;border-radius:5px}.resultart{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}.result{max-width:540px}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:600px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}} 
+.cardbox{padding:0;border:none;background:none;box-shadow:none;cursor:pointer;perspective:1000px;aspect-ratio:16/9;height:auto;overflow:visible}
+.cardbox:before{display:none}
+.cardbox.disabled{cursor:not-allowed;opacity:.55}
+.cardbox .cardinner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1.2s ease}
+.cardbox.flipped .cardinner{transform:rotateY(180deg)}
+.cardbox .cardface{position:absolute;inset:0;border-radius:14px;overflow:hidden;backface-visibility:hidden;box-shadow:0 10px 24px #8870aa26;border:1px solid #dccde8;background:#fff}
+.cardbox .cardfront{transform:rotateY(180deg)}
+.cardbox .cardart{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cardbox .cardname,.cardbox .symbol,.cardbox .mark{display:none}
+.drawhelper{color:#8f7e9e;font-size:13px;line-height:1.8;margin:0 auto 10px;max-width:420px}
+.resultModal{position:fixed;inset:0;background:#0000006b;display:flex;align-items:center;justify-content:center;padding:20px;z-index:1000;backdrop-filter:blur(4px)}
+.resultModal.hidden{display:none!important}
+.resultCard{width:min(520px,92vw);background:#fff;border:1px solid #dbc8e7;border-radius:18px;padding:16px;box-shadow:0 18px 50px #0000002b;text-align:center;transform:scale(.88);opacity:0;transition:all .28s ease}
+.resultModal.show .resultCard{transform:scale(1);opacity:1}
+.resultCard img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+.resultCard h3{margin:12px 0 6px;color:#6d5288;font-size:22px}
+.resultCard p{margin:0;color:#8c7a99;font-size:13px;line-height:1.7}
+.resultCard .closehint{margin-top:10px;font-size:11px;color:#a595b0}
+
+.resultCard{position:relative;padding-top:34px}
+.closeResult{position:absolute;top:8px;right:9px;width:34px;height:34px;border:0;background:#f2ecf6;border-radius:50%;color:#685479;font-size:26px;line-height:30px;cursor:pointer;z-index:2}
+.closeResult:hover{background:#e9dff1}
+.rarityText{font-size:19px;font-weight:800;letter-spacing:2px;margin-top:12px}
+.rarityNormal{color:#183B75}
+.rarityRare{color:#B45A18}
+.rarityHidden{color:#D2AA0C;text-shadow:0 1px 1px #7d66162d}
+
+.settlementWrap{max-width:820px;margin:auto}.receiptHero{text-align:center;padding:18px 10px 20px;background:linear-gradient(135deg,#f7efff,#fff9f2);border-radius:16px;margin-bottom:16px}.receiptHero h3{font-size:25px;font-family:Georgia,'Songti SC',serif;color:#715487;margin:6px}.receiptStats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}.receiptStat{text-align:center;background:#f8f4fc;padding:12px 6px;border-radius:12px}.receiptStat strong{display:block;font-size:23px;color:#70578c}.receiptStat span{font-size:11px;color:#9b88a3}.receiptItems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.receiptItem{background:#fff;border:1px solid #eae0f0;border-radius:13px;overflow:hidden}.receiptItem img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.receiptItem p{margin:0;padding:8px 6px;font-size:12px;line-height:1.55;text-align:center;overflow-wrap:anywhere}.receiptItem .level{font-weight:800;display:block;margin-bottom:3px;font-size:13px}.receiptItem .level.normal{color:#183b75}.receiptItem .level.rare{color:#b45a18}.receiptItem .level.secret{color:#cfab09}.receiptItem.empty{background:#faf8fc;border:1px dashed #e9dff0;display:flex;flex-direction:column;justify-content:center;min-height:125px;opacity:.72}.receiptItem.empty .emptyMark{font-size:28px;color:#d2c5dd;text-align:center}.receiptItem.empty p{color:#c0b4cb;font-size:11px}.receiptItem .cardTitle{display:block;color:#675575;font-weight:600}.receiptItem .cardMeta{display:block;color:#92819c}.receiptItem img{object-fit:contain;background:#f8f5fb}@media(max-width:520px){.receiptItems{gap:5px}.receiptItem p{padding:6px 3px;font-size:10px}.receiptItem .level{font-size:11px}.receiptItem.empty{min-height:85px}}.receiptNotice{border:1px solid #e7d6af;background:#fff8e8;border-radius:12px;padding:16px;font-size:14px;font-weight:600;color:#8e6833;text-align:center;line-height:1.8;margin-top:17px}.receiptLines{font-size:12px;color:#756a83;line-height:1.8;margin-top:12px}.adminAcc{margin-top:12px;border:1px solid #e4d9ec;border-radius:14px;padding:14px}.adminAcc summary{cursor:pointer;color:#735d8a;font-weight:600}.adminAcc .adminDetailRow{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ebf4;font-size:12px}.adminAcc .adminDetailRow img{width:90px;aspect-ratio:16/9;object-fit:cover;border-radius:6px}.adminAcc .adminDetailRow div{flex:1}.adminAcc .adminDetailRow strong{display:block}.adminAcc .adminDetailRow small{color:#9886a3}@media(max-width:460px){.receiptItems{grid-template-columns:1fr}.receiptHero h3{font-size:21px}.tabs{flex-wrap:wrap}}
+
+/* Card-first settlement shared by player and management */
+.receiptItems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.receiptItem{min-width:0;background:#fff;border:1px solid #e7dced;border-radius:14px;overflow:hidden;box-shadow:0 6px 17px #7f689119}
+.receiptItem img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;display:block;background:#f7f4f9}
+.receiptItem p{font-size:13px;line-height:1.65;padding:10px 12px;margin:0;overflow-wrap:anywhere}
+.receiptItem .cardTitle{display:block;font-weight:700;color:#51415d;font-size:14px}
+.receiptItem .cardMeta{display:block;color:#887991;margin-top:3px}
+.receiptItem .level{font-weight:800;display:block;margin-bottom:3px;font-size:13px}
+.receiptItem .level.normal{color:#183b75}.receiptItem .level.rare{color:#b45a18}.receiptItem .level.secret{color:#d2aa0c}
+.receiptHeading{font-size:17px;margin:16px 0 8px;color:#70578c}
+.fragmentRow{background:#f9f4fd;border:1px solid #e7dced;padding:12px;border-radius:12px;color:#725b83;font-size:13px;line-height:1.8;margin-top:14px}
+.adminAcc .receiptItems{margin:12px 0}
+.adminAcc .receiptItem img{width:100%;height:auto;border-radius:0}
+@media(max-width:520px){.receiptItems{grid-template-columns:1fr}.adminAcc .receiptItems{grid-template-columns:1fr}}
+
+/* Compact, readable card settlement grid: only cards actually obtained. */
+.receiptItems,.adminAcc .receiptItems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:10px}
+.receiptItem{border-radius:9px;box-shadow:0 3px 10px #7f689113}
+.receiptItem img,.adminAcc .receiptItem img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.receiptItem p{padding:7px 7px 9px;font-size:11px;line-height:1.4;text-align:center}
+.receiptItem .cardTitle{font-size:11px;line-height:1.35}
+.receiptItem .level{font-size:11px;margin-bottom:3px}
+.receiptHeading{font-size:15px;margin:12px 0 6px}
+.resultCard{position:relative;padding:54px 14px 15px;width:min(560px,94vw)}
+.closeResult{position:absolute;top:11px;right:12px;left:auto;bottom:auto;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0;margin:0;line-height:1;font-size:22px;z-index:10;box-shadow:0 1px 5px #493b521c}
+.resultCard{transition:opacity .16s ease,transform .16s ease}
+.cardbox .cardinner{transition:transform .3s ease}
+@media(max-width:520px){.receiptItems,.adminAcc .receiptItems{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.receiptItem p{padding:5px 3px 7px}.receiptItem .cardTitle,.receiptItem .level{font-size:10px}.settlementWrap{padding:12px}}
+
+.adminSwitcher{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:8px 0 22px}
+.adminSwitch{border:1px solid #d8c7e4;background:#fbf7fd;color:#816c94;border-radius:12px;padding:12px 8px;cursor:pointer;font-weight:600}
+.adminSwitch.active{background:#8f76ae;color:#fff;border-color:#8f76ae}
+
+/* Date-separated audit timeline */
+.dateDivider{display:flex;align-items:center;gap:12px;margin:22px 0 12px;color:#73578c;font-weight:800;font-size:14px;letter-spacing:.5px}
+.dateDivider:before,.dateDivider:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#dfcfe8,#cfb9d6)}
+.auditRecord{background:#fff;border:1px solid #e9deee;border-radius:13px;padding:12px 15px;margin-bottom:9px;box-shadow:0 2px 7px #a490ae10}
+.auditRecord strong{font-size:14px;color:#57426c}
+.auditMeta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;margin-top:7px;font-size:12px;color:#8d789b}
+.auditTime{font-weight:700;color:#a4776f}
+.auditSub{font-size:12px;color:#897d91;margin-top:5px;line-height:1.65}
+
+/* Collapsed, per-player admin records. Details expand only on request. */
+.compactAccount{padding:0;overflow:hidden;background:#fff;box-shadow:0 3px 12px #4f345108}
+.compactAccount>summary{list-style:none;display:block;cursor:pointer;padding:16px 18px}
+.compactAccount>summary::-webkit-details-marker{display:none}
+.compactAccountHeading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.compactAccountName{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:12px;row-gap:3px;font-size:15px;line-height:1.5;overflow-wrap:anywhere;font-weight:700}
+.compactAccountHost{display:inline;font-size:inherit;font-weight:inherit;color:inherit;margin-top:0}
+.compactExpand{white-space:nowrap;color:#9b82a8;font-size:12px;font-weight:500;padding-top:2px}
+.compactArrow{display:inline-block;transition:transform .2s}
+.compactAccount[open] .compactArrow{transform:rotate(180deg)}
+.compactAccountStats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.compactAccountStats span{padding:7px 11px;border-radius:9px;background:#f7f3fa;color:#786588;font-size:12px;font-weight:500}
+.compactAccountStats b{font-size:14px;color:#694d81}
+.compactLastDraw{font-size:11px;color:#a18aa8;margin-top:12px}
+.compactAccountDetails{padding:14px 18px 20px;border-top:1px solid #efe7f1;background:#fffdfd}
+.compactDrawRow{display:flex;align-items:center;gap:12px;border-bottom:1px solid #eee7ef;padding:10px 0}
+.compactDrawRow img{width:94px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex-shrink:0}
+.compactDrawInfo{min-width:0;font-size:12px;color:#897b91;line-height:1.7}
+.compactDrawInfo strong{font-size:13px;color:#6c547c;display:block}
+.compactDrawInfo small{font-size:11px;color:#9d8b9f;display:block}
+@media(max-width:500px){.compactAccount>summary{padding:14px}.compactAccountDetails{padding:12px}.compactDrawRow img{width:78px}.compactAccountStats span{padding:6px 8px}.compactExpand{font-size:11px}}
+
+html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}img{max-width:100%}button,input{max-width:100%;touch-action:manipulation}button{min-height:42px}@media(max-width:800px){header{padding:18px 16px 8px}.wrap{padding:10px 14px 38px}.hero{padding:18px 8px 22px}.tabs{flex-wrap:wrap;gap:7px}.tab{padding:10px 15px}.layout{grid-template-columns:1fr!important}.adminAcc{max-width:100%}.compactAccountHeading{gap:7px;flex-wrap:wrap}.compactAccountName{display:flex;flex-wrap:wrap;gap:6px 16px}.compactAccountStats{flex-wrap:wrap}.receiptItems{grid-template-columns:repeat(2,minmax(0,1fr))}.cardTitle{overflow-wrap:anywhere}}@media(max-width:500px){.wrap{padding:10px 10px 28px}header{padding:12px 10px}.brand{font-size:11px;letter-spacing:1px}.hero h1{font-size:32px}.cards{gap:8px!important}.receiptItems{grid-template-columns:repeat(2,minmax(0,1fr))}.receiptItem p{font-size:11px}.auditRecord{padding:10px}.auditMeta{flex-wrap:wrap}.compactDrawRow{gap:8px}.compactDrawInfo strong{font-size:12px}.record{flex-wrap:wrap;gap:8px}.compactAccountStats span{font-size:12px}}@media(max-width:360px){.receiptItems{grid-template-columns:minmax(0,1fr)}.compactAccountName{flex-direction:column}}#onlineStatus{position:fixed;bottom:12px;left:12px;z-index:1000;background:#fffdfcf0;border:1px solid #e5d9ea;color:#73577c;box-shadow:0 3px 14px #5544661a;font-size:11px;padding:7px 11px;border-radius:100px;pointer-events:none}#onlineStatus.bad{color:#ad3941;border-color:#edbec4}
+</style></head><body>
+<header><span class="brand">嗨呀 · 音遇</span><span class="pill">DEMO · 原型演示</span></header><main class="wrap"><section class="hero"><div class="eyebrow">AN OLYMPIAN COLLECTION</div><h1>001</h1><p>年度限定盲盒 · 希腊系列 · 3 款普通卡 + 3 款稀有卡 + 1 款隐藏卡</p><div class="line"></div></section>
+<nav class="tabs"><button class="tab active" data-target="player">玩家抽卡</button><button class="tab" data-target="admin">管理演示</button></nav>
+<div id="player" class="view active"><div class="layout"><aside class="panel"><h2>✧ 填写双方资料</h2><p class="section-caption">REGISTRATION</p><div class="grid2"><div class="field"><label>玩家名称 *</label><input id="playerName" autocomplete="off" placeholder="请输入玩家名称"></div><div class="field"><label>玩家 ID *</label><input id="playerId" autocomplete="off" placeholder="请输入玩家 ID"></div><div class="field"><label>主播名称 *</label><input id="hostName" autocomplete="off" placeholder="请输入主播名称"></div><div class="field"><label>主播 ID *</label><input id="hostId" autocomplete="off" placeholder="请输入主播 ID"></div></div><button class="btn wide" id="enterBtn">确认资料 · 进入抽卡</button><div id="identityStatus" class="notice hidden"></div><div class="notice">抽卡资格由管理端核实刷值后发放。玩家不能自行填写刷值金额或修改抽取次数。测试账号 testrun123（0022352）首次进入此版本可额外获得3次演示资格。仅填写ID不等于正式资格，正式版仍由管理审核发放。</div></aside>
+<section class="panel"><div class="row"><div><h2 style="margin-bottom:5px">✧ 众神来信</h2><p class="section-caption" style="margin:0 0 16px">COLLECTION GALLERY</p></div><span class="pill">9张卡背 · 随机抽取</span></div><div class="stats"><div class="stat"><strong id="credits">0</strong><span>剩余抽取次数</span></div><div class="stat"><strong id="drawn">0</strong><span>累计抽取</span></div><div class="stat"><strong id="unique">0/7</strong><span>不同款式</span></div></div><div class="cards" id="cards"></div><div class="drawarea"><button id="viewSettlement" class="btn secondary small" type="button">查看抽卡结算</button><p id="drawHelper" class="drawhelper">请先登记双方姓名与ID，并确认账户已有抽取次数。</p><div id="repeatNote" class="notice warn hidden">温馨提示：您此前已有抽取记录，多次抽取可能获得重复款式。</div></div><div id="resultModal" class="resultModal hidden" role="dialog" aria-modal="true" aria-label="抽卡结果" aria-live="polite"><div class="resultCard"><button type="button" id="closeResult" class="closeResult" aria-label="关闭抽卡结果">×</button><img id="resultImage" src="" alt="抽卡结果"><div id="resultRarity" class="rarityText"></div><h3 id="resultTitle"></h3><p id="resultText"></p><div class="closehint" id="closeHint">点击右上角 × 或弹窗外侧即可关闭</div></div></div><div class="history"><div class="row"><h2 style="font-size:17px;margin-bottom:8px">抽卡记录</h2><span class="muted">仅限当前设备演示</span></div><div id="historyBody" class="muted">完成资料填写后查看记录。</div></div></section></div></div>
+<div id="settlement" class="view"><section class="panel settlementWrap"><div class="row"><div><h2>✧ 盲盒结算</h2><p class="section-caption">BLIND BOX SUMMARY</p></div><span class="pill">希腊系列 001</span></div><div id="settlementBody" class="muted">请先在玩家页面登记资料并完成抽卡。</div><button type="button" class="btn wide" id="downloadReceipt" style="margin-top:16px">⬇ 下载结算图片 PNG · 发送给星海</button><div class="hint" style="text-align:center;margin:8px 0 2px">一键保存完整结算图，不用手动截图；包含玩家及主播 ID、最后抽卡日期时间、卡图与碎片数量。</div><button type="button" class="btn secondary wide" id="backToDraw" style="margin-top:16px">返回抽卡页面</button></section></div>
+<div id="admin" class="view"><section class="panel adminwrap"><h2>✧ 管理中心</h2><p class="section-caption">ADMINISTRATION</p><div class="adminSwitcher"><button type="button" id="grantTab" class="adminSwitch active">发放抽卡资格</button><button type="button" id="recordTab" class="adminSwitch">查看结算记录</button></div><div id="adminGrantSection"><h2 style="font-size:17px">发放抽卡资格</h2><div class="info"><strong>仅供原型测试，不是真实管理后台。</strong> 此页面未设置管理员认证，抽卡资格及次数只保存在当前浏览器，无法防止有技术能力的人篡改，也不能跨设备同步。正式上线须将资格发放、剩余次数及抽卡结果迁移至安全服务器数据库，管理端独立登录。</div><div class="grid2"><div class="field"><label>玩家 ID（必须与登记一致）</label><input id="adminPlayerId" placeholder="玩家 ID"></div><div class="field"><label>主播 ID（必须与登记一致）</label><input id="adminHostId" placeholder="主播 ID"></div></div><div class="grid2"><div class="field"><label>核实刷值（演示，单位 w）</label><input id="spend" type="number" min="0" step="0.1" placeholder="例如 20"></div><div class="field"><label>本次发放抽取次数（系统自动计算）</label><input id="grantCount" type="number" min="0" max="100" step="1" placeholder="根据刷值自动计算" readonly><label style="display:flex;align-items:center;gap:8px;margin-top:8px"><input id="manualOverride" type="checkbox" style="width:auto"> 特殊情况：管理手动调整次数</label><div id="calcHint" class="hint">请输入核实刷值，系统会自动计算。</div></div></div><button class="btn wide" id="issueBtn">直接发放抽卡资格</button><div class="hint">自动档位：低于5w2 = 0次；5w2–不足10w = 1次；10w = 2次；15w = 3次；20w = 4次，以此类推。每次点击发放会增加对应次数，请勿对同一笔消费重复发放；正式版需绑定唯一消费记录防重。</div><div id="issueMsg" class="notice hidden"></div><div class="adminlist" id="voucherList"></div></div><div id="adminRecordSection" class="hidden"><h2 style="font-size:17px">玩家结算记录</h2><div id="adminHistory" class="adminlist"></div></div></section></div><footer class="foot">嗨呀点唱 · 希腊系列盲盒抽取系统<br>卡图测试原型 · 普通70% · 稀有28% · 隐藏2% · 非正式开奖系统</footer></main>
+<script>
+(function(){'use strict';
+const STORE='hiya_mystery_testrun123_cards_v1'; const TITLES=['婚姻之神赫拉 · 心弦序曲', '苍穹神座 · 宙斯', '心动神域 · 阿芙洛狄忒', '深海寒冬 · 波塞冬', '冥狱之主 · 哈迪斯', '圣翼神谕 · 妮可', '白羽圣域 · 雅典娜']; const CARD_IMAGES=['/assets/card-0.webp', '/assets/card-1.webp', '/assets/card-2.webp', '/assets/card-3.webp', '/assets/card-4.webp', '/assets/card-5.webp', '/assets/card-6.webp'];const SYMBOLS=['♕','⚡','♡','♆','♜','✧','?'];let CARD_BACK='';
+let db={vouchers:{},accounts:{},grants:[]},current=null,adminKey='',onlineReady=false;
+const api=async (url,data,secret='')=>{
+ const opt={method:data?'POST':'GET',headers:{'Content-Type':'application/json'}};
+ if(secret)opt.headers['X-Admin-Key']=secret;
+ if(data)opt.body=JSON.stringify(data);
+ const resp=await fetch(url,opt),result=await resp.json().catch(()=>({error:'服务器回应错误'}));
+ if(!resp.ok)throw new Error(result.error||'服务器错误 '+resp.status);return result;
+};
+function onlineNotice(msg,bad=false){const e=document.getElementById('onlineStatus');if(e){e.textContent=msg;e.classList.toggle('bad',bad)}}
+async function reloadAccount(){if(!current)return;const a=await api('/api/account?playerId='+encodeURIComponent(current.playerId)+'&hostId='+encodeURIComponent(current.hostId));db.accounts[current.key]=a.account;render();if(document.getElementById('settlement').classList.contains('active'))renderSettlement()}
+async function reloadAdmin(){if(!adminKey)return;const x=await api('/api/admin/state',null,adminKey);db=x.db;renderGrantList();render();}
+async function loginAdmin(){const p=prompt('请输入管理员密码');if(p===null)return;try{const x=await api('/api/admin/state',null,p);adminKey=p;db=x.db;onlineNotice('已连接 · 管理记录实时共享');renderGrantList();render();}catch(e){adminKey='';alert('管理端验证失败：'+e.message)}}
+const $=id=>document.getElementById(id);const save=()=>{};const clean=s=>String(s||'').trim();const key=(p,h)=>p+'::'+h;
+function setMsg(id,text,kind=''){const el=$(id);el.textContent=text;el.className='notice '+kind;}
+function account(){return current?db.accounts[current.key]:null}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function nowStamp(){const d=new Date();return {at:d.toISOString(),when:d.toLocaleString('zh-CN',{hour12:false})};}
+function recordDate(x){
+ const raw=(x&& (x.at||x.when))||'';if(!raw)return null;
+ if(x.at){const d=new Date(x.at);if(!isNaN(d))return d;}
+ const normalized=String(raw).replace(/年|\//g,'-').replace(/月/g,'-').replace(/日/g,' ').replace(/上午/g,'AM ').replace(/下午/g,'PM ').trim();
+ let d=new Date(normalized);if(!isNaN(d))return d;
+ const m=String(raw).match(/(\d{4})[\/\-.年](\d{1,2})[\/\-.月](\d{1,2})[^\d]*(\d{1,2})?[:：]?(\d{1,2})?[:：]?(\d{1,2})?/);
+ if(m){d=new Date(+m[1],+m[2]-1,+m[3],+(m[4]||0),+(m[5]||0),+(m[6]||0));if(!isNaN(d))return d;}
+ return null;
+}
+function stampMs(x){const d=recordDate(x);return d?d.getTime():0;}
+function dayKey(x){const d=recordDate(x);if(!d)return '日期未记录';return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function prettyTime(x){const d=recordDate(x);return d?`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`:'时间未记录';}
+function fullStamp(x){const d=recordDate(x);return d?`${dayKey(x)} ${prettyTime(x)}`:'日期时间未记录';}
+function groupDay(entries,renderer){
+ if(!entries.length)return '<p class="muted">暂无记录。</p>';
+ const sorted=entries.slice().sort((a,b)=>stampMs(b)-stampMs(a)||((b.order||0)-(a.order||0)));
+ let day='',html='';for(const item of sorted){const k=dayKey(item);if(k!==day){day=k;html+=`<div class="dateDivider"><span>${esc(k)}</span></div>`;}html+=renderer(item);}return html;
+}
+function rand(){const a=new Uint32Array(1);if(window.crypto&&crypto.getRandomValues){crypto.getRandomValues(a);return a[0]/4294967296}return Math.random()}
+async function enter(){
+ const name=clean($('playerName').value),pid=clean($('playerId').value),hn=clean($('hostName').value),hid=clean($('hostId').value);
+ if(!name||!pid||!hn||!hid){setMsg('identityStatus','必须填写双方姓名和ID（共4项），再点击确认资料。','warn');return;}
+ $('enterBtn').disabled=true;
+ try{
+  const x=await api('/api/register',{playerName:name,playerId:pid,hostName:hn,hostId:hid});
+  const k=key(pid,hid);current={key:k,playerId:pid,hostId:hid};db.accounts[k]=x.account;
+  $('adminPlayerId').value=pid;$('adminHostId').value=hid;
+  setMsg('identityStatus',x.account.credits>0?'已匹配资格：剩余 '+x.account.credits+' 次，请点击卡背抽取。':'资料已登记，暂无抽卡资格，请联系管理发放。',x.account.credits>0?'success':'warn');
+  render();onlineNotice('已连接 · 抽卡数据跨设备同步');
+ }catch(e){setMsg('identityStatus','连接失败：'+e.message,'warn');onlineNotice('服务器连接失败',true)}
+ finally{$('enterBtn').disabled=false}
+}
+
+let drawing=false;
+function rarityName(index){return index===6?'隐藏款':([0,2,5].includes(index)?'普通款':'稀有款')}
+function rarityClass(index){return index===6?'secret':([0,2,5].includes(index)?'normal':'rare')}
+function summaryData(a){
+ const seen=new Set(),keepers=[],repeats=[];
+ for(const h of (a.history||[])){
+  if(seen.has(h.index))repeats.push(h);else {seen.add(h.index);keepers.push(h)}
+ }
+ return {keepers,repeats,fragments:repeats.length};
+}
+function showView(name){
+ document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.target===name));
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===name));
+ if(name==='settlement')renderSettlement();
+ if(name==='admin'){if(!adminKey)loginAdmin();else reloadAdmin().catch(e=>onlineNotice(e.message,true));renderGrantList();}
+ window.scrollTo({top:0,behavior:'instant'});
+}
+function cardGridForAccount(a){
+ const {keepers}=summaryData(a);
+ if(!keepers.length)return '<p class="muted">暂无获得的卡图。</p>';
+ const cards=keepers.map(h=>`<div class="receiptItem"><img src="${CARD_IMAGES[h.index]}" alt="${esc(TITLES[h.index])}"><p><span class="level ${rarityClass(h.index)}">${rarityName(h.index)}</span><span class="cardTitle">${esc(TITLES[h.index])}</span></p></div>`);
+
+ return '<div class="receiptItems">'+cards.join('')+'</div>';
+}
+function summaryPanelForAccount(a){
+ const {keepers,fragments}=summaryData(a);
+ return `<div class="receiptStats"><div class="receiptStat"><strong>${(a.history||[]).length}</strong><span>累计抽取</span></div><div class="receiptStat"><strong>${keepers.length}</strong><span>不同卡图</span></div><div class="receiptStat"><strong>${fragments}</strong><span>重复碎片</span></div></div><div class="receiptHeading">已获得卡图</div>${cardGridForAccount(a)}<div class="fragmentRow">重复款自动转换为碎片：<strong>${fragments} 枚</strong>（每张重复卡 1 枚）<br>当前剩余抽取机会：${a.credits} 次</div>`;
+}
+function renderSettlement(){
+ const a=account(),root=$('settlementBody');
+ if(!a){root.innerHTML='<div class="notice warn">请先填写玩家和主播双方资料。</div>';return}
+ root.innerHTML=`<div class="receiptHero"><div style="font-size:12px;letter-spacing:2px;color:#a08ab1">HIYA · GREEK COLLECTION 001</div><h3>众神来信 · 抽卡结算</h3><div style="font-size:13px;color:#806d90">玩家：${esc(a.playerName)}（${esc(a.playerId)}）<br>主播：${esc(a.hostName)}（${esc(a.hostId)}）<br>最后抽卡：${esc(a.history&&a.history.length?fullStamp(a.history[a.history.length-1]):"尚未抽卡")}</div></div>${summaryPanelForAccount(a)}<div class="receiptNotice">⬇ 点击下方「下载结算图片」，保存完整结算图后发送给「星海」核对！<div style="font-size:11px;font-weight:400;margin-top:5px">图片已包含双方姓名、ID、获得卡图及碎片，无需手动截图。</div></div>`;
+}
+// Standalone, offline-friendly PNG export: canvas is drawn from the same account data as the receipt.
+function roundedRect(ctx,x,y,w,h,r,fill,stroke){
+ ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}
+}
+function fitText(ctx,str,maxWidth,baseSize=25,minSize=17){
+ let size=baseSize;ctx.font=`600 ${size}px "Microsoft YaHei","PingFang SC",sans-serif`;
+ while(ctx.measureText(str).width>maxWidth&&size>minSize){size--;ctx.font=`600 ${size}px "Microsoft YaHei","PingFang SC",sans-serif`;}
+ if(ctx.measureText(str).width>maxWidth){while(str.length>1&&ctx.measureText(str+'…').width>maxWidth)str=str.slice(0,-1);return str+'…';}
+ return str;
+}
+function loadReceiptImage(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=src;});}
+async function downloadReceiptPNG(){
+ const btn=$('downloadReceipt'),a=account();
+ if(!a||!(a.history||[]).length){alert('请先完成抽卡，才能下载结算图片。');return;}
+ btn.disabled=true;btn.textContent='正在生成结算图片…';
+ try{
+  const {keepers,fragments}=summaryData(a);
+  const W=1200,margin=62,colGap=18,colW=(W-2*margin-2*colGap)/3;
+  const imgH=colW*9/16,cardH=imgH+95;
+  const rows=Math.ceil(keepers.length/3),gridTop=528;
+  const footerTop=gridTop+rows*(cardH+20)+6;
+  const H=footerTop+235;
+  const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
+  const c=canvas.getContext('2d');
+  c.fillStyle='#fffdfb';c.fillRect(0,0,W,H);
+  let gradient=c.createLinearGradient(0,0,W,300);gradient.addColorStop(0,'#f6edfc');gradient.addColorStop(1,'#fff4e8');
+  roundedRect(c,margin,48,W-2*margin,275,22,gradient);
+  c.textAlign='center';c.fillStyle='#947fa1';c.font='20px Georgia,serif';c.fillText('HIYA · GREEK COLLECTION 001',W/2,94);
+  c.fillStyle='#604675';c.font='bold 45px "Microsoft YaHei","PingFang SC",sans-serif';c.fillText('众神来信 · 盲盒结算',W/2,160);
+  c.fillStyle='#776785';c.font='24px "Microsoft YaHei","PingFang SC",sans-serif';
+  const player=`玩家：${a.playerName}（${a.playerId}）`,host=`主播：${a.hostName}（${a.hostId}）`;
+  c.fillText(fitText(c,player,W-2*margin-70,24,18),W/2,207);
+  c.fillText(fitText(c,host,W-2*margin-70,24,18),W/2,247);
+  c.fillStyle='#967ea2';c.font='20px "Microsoft YaHei",sans-serif';
+  c.fillText('最后抽卡：'+fullStamp(a.history[a.history.length-1]),W/2,296);
+  const stats=[[(a.history||[]).length,'累计抽取'],[keepers.length,'不同卡图'],[fragments,'重复碎片']];
+  stats.forEach(([v,label],i)=>{
+   const x=margin+i*(colW+colGap);roundedRect(c,x,345,colW,123,15,'#f8f3fa');
+   c.textAlign='center';c.fillStyle='#6d5187';c.font='bold 44px sans-serif';c.fillText(String(v),x+colW/2,401);
+   c.fillStyle='#8c7f98';c.font='22px "Microsoft YaHei",sans-serif';c.fillText(label,x+colW/2,437);
+  });
+  c.textAlign='left';c.fillStyle='#6c557e';c.font='bold 26px "Microsoft YaHei",sans-serif';c.fillText('已获得卡图',margin,510);
+  const imgs=await Promise.all(keepers.map(h=>loadReceiptImage(CARD_IMAGES[h.index])));
+  keepers.forEach((h,i)=>{
+   const x=margin+(i%3)*(colW+colGap),y=gridTop+Math.floor(i/3)*(cardH+20);
+   roundedRect(c,x,y,colW,cardH,12,'#ffffff','#e8ddec');
+   c.save();c.beginPath();c.roundRect(x+2,y+2,colW-4,imgH-2,[10,10,0,0]);c.clip();c.drawImage(imgs[i],x+2,y+2,colW-4,imgH-2);c.restore();
+   c.textAlign='center';c.fillStyle=h.index===6?'#b99500':([0,2,5].includes(h.index)?'#183B75':'#B45A18');
+   c.font='bold 21px "Microsoft YaHei",sans-serif';c.fillText(rarityName(h.index),x+colW/2,y+imgH+34);
+   c.fillStyle='#564761';c.fillText(fitText(c,TITLES[h.index],colW-20,19,16),x+colW/2,y+imgH+65);
+  });
+  roundedRect(c,margin,footerTop,W-2*margin,128,14,'#f7f0fb','#e7dced');
+  c.fillStyle='#725b83';c.textAlign='center';c.font='bold 28px "Microsoft YaHei",sans-serif';
+  c.fillText(`重复转换碎片：${fragments} 枚  ·  剩余抽取机会：${a.credits} 次`,W/2,footerTop+51);
+  c.font='22px "Microsoft YaHei",sans-serif';c.fillText('请将此图片发送给「星海」核对',W/2,footerTop+93);
+  c.fillStyle='#a090a8';c.font='18px "Microsoft YaHei",sans-serif';c.fillText('嗨呀 · 音遇  |  众神来信 001',W/2,H-44);
+  const filename='众神来信结算_'+String(a.playerId).replace(/[^\w\u4e00-\u9fa5-]/g,'_')+'_'+dayKey(a.history[a.history.length-1])+'.png';
+  await new Promise((resolve,reject)=>canvas.toBlob(blob=>{
+   if(!blob){reject(new Error('PNG 创建失败'));return;}
+   const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=filename;
+   document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);resolve();
+  },'image/png'));
+  btn.textContent='✓ 已生成图片，保存后发给星海';
+ }catch(e){console.error(e);alert('图片生成失败，请尝试使用 Chrome 或 Safari 重新下载。');btn.textContent='⬇ 下载结算图片 PNG · 发送给星海';}
+ finally{btn.disabled=false;}
+}
+function renderInfo(){
+ const a=account();
+ $('credits').textContent=a?a.credits:0;
+ $('drawn').textContent=a?a.history.length:0;
+ const got=new Set(a?a.history.map(x=>x.index):[]);
+ $('unique').textContent=got.size+'/7';
+ $('repeatNote').classList.toggle('hidden',!a||a.history.length===0);
+ $('drawHelper').textContent=!a?'请先填写玩家和主播双方姓名与ID，再点击「确认资料 · 进入抽卡」。':
+  a.credits<1?'当前剩余0次，无法抽卡。请核对管理发放时的玩家ID和主播ID，且务必在同一浏览器、同一网页操作。':
+  `已登记成功！剩余 ${a.credits} 次。请直接点击下面任意一张卡背抽取。`;
+ $('historyBody').innerHTML=!a?'完成资料填写后查看记录。':a.history.length?a.history.slice().reverse().map((x,i)=>`<div class="record"><span>第 ${a.history.length-i} 抽 · ${esc(TITLES[x.index])} ${x.duplicate?'（重复）':''}</span><small>${esc(x.when)}</small></div>`).join(''):'暂无抽卡记录';
+}
+function renderCards(){
+ const a=account();
+ const disabled=!a||a.credits<1||drawing;
+ $('cards').innerHTML=Array.from({length:9},(_,i)=>`<button type="button" class="cardbox ${disabled?'disabled':''}" data-slot="${i}" ${disabled?'disabled':''} aria-label="选择第 ${i+1} 张卡"><div class="cardinner"><div class="cardface cardback"><img src="${CARD_BACK}" alt="卡背" class="cardart"></div><div class="cardface cardfront"><img src="${CARD_BACK}" alt="卡面" class="cardart frontimg"></div></div></button>`).join('');
+ document.querySelectorAll('#cards .cardbox').forEach(el=>el.addEventListener('click',()=>drawFromSlot(Number(el.dataset.slot))));
+}
+function render(){renderInfo();renderCards();}
+function revealModal(index,duplicate){
+ $('resultImage').src=CARD_IMAGES[index];
+ $('resultImage').alt=TITLES[index];
+ $('resultTitle').textContent=TITLES[index];
+ $('resultText').textContent=duplicate?'重复款已自动转换为碎片 ×1。':'恭喜获得新的卡图款式！';
+ $('closeHint').textContent=account()&&account().credits===0?'本次是最后一抽，关闭后将自动显示结算页面。':'点击右上角 × 或弹窗外侧即可关闭并继续抽卡。';
+ const rarity=index===6?'隐藏款':([0,2,5].includes(index)?'普通款':'稀有款');
+ const r=$('resultRarity');
+ r.textContent=rarity;
+ r.className='rarityText '+(index===6?'rarityHidden':([0,2,5].includes(index)?'rarityNormal':'rarityRare'));
+ const m=$('resultModal');
+ m.classList.remove('hidden');
+ requestAnimationFrame(()=>m.classList.add('show'));
+}
+function hideModal(){
+ const m=$('resultModal');
+ if(m.classList.contains('hidden') || !m.classList.contains('show'))return;
+ // Dismiss the overlay immediately: no lingering blur/fade after close.
+ m.classList.remove('show');
+ m.classList.add('hidden');
+ const chosenCard=document.querySelector('#cards .cardbox.flipped');
+ if(chosenCard)chosenCard.classList.remove('flipped');
+ if(account()&&account().credits===0&&account().history.length>0){
+  drawing=false;
+  showView('settlement');
+ }else{
+  // Let the selected card turn back at the same deliberate pace.
+  setTimeout(()=>{drawing=false;renderCards();},1200);
+ }
+}
+async function drawFromSlot(slot){
+ const a=account();if(drawing||!a||a.credits<=0)return;
+ drawing=true;
+ drawing=true;
+ try{
+  const result=await api('/api/draw',{playerId:current.playerId,hostId:current.hostId});
+  db.accounts[current.key]=result.account;const {index,duplicate}=result.draw;renderInfo();
+  const chosenCard=document.querySelector(`#cards .cardbox[data-slot="${slot}"]`);
+  if(!chosenCard){drawing=false;render();return;}
+  const frontImg=chosenCard.querySelector('.frontimg');frontImg.src=CARD_IMAGES[index];frontImg.alt=TITLES[index];
+  chosenCard.classList.add('flipped');setTimeout(()=>revealModal(index,duplicate),1250);
+ }catch(e){drawing=false;render();alert('抽卡失败：'+e.message);await reloadAccount().catch(()=>{});}
+}
+function calcDraws(w){
+ if(!Number.isFinite(w)||w<5.2)return 0;
+ return Math.floor((w+1e-9)/5);
+}
+function refreshCalc(){
+ const raw=$('spend').value.trim(),w=Number(raw),manual=$('manualOverride').checked;
+ const n=raw!==''&&Number.isFinite(w)&&w>=0?calcDraws(w):null;
+ $('grantCount').readOnly=!manual;
+ if(!manual)$('grantCount').value=n===null?'':n;
+ $('calcHint').textContent=n===null?'请输入核实刷值，系统会自动计算。':
+   `系统计算：${n} 次`+(manual?' · 管理已开启手动调整，实际发放以右上输入次数为准。':' · 自动计算中');
+}
+async function issue(){
+ if(!adminKey){await loginAdmin();if(!adminKey)return;}
+ const p=clean($('adminPlayerId').value),h=clean($('adminHostId').value);
+ const raw=$('spend').value.trim(),sp=Number(raw),n=Number($('grantCount').value);
+ const raw=$('spend').value.trim(),sp=Number(raw),n=Number($('grantCount').value);
+ if(!p||!h||raw===''||!Number.isFinite(sp)||sp<0||!Number.isInteger(n)||n<1||n>100){setMsg('issueMsg','请输入双方ID、有效刷值及抽取次数。','warn');return}
+ if(!$('manualOverride').checked&&n!==calcDraws(sp)){refreshCalc();setMsg('issueMsg','自动计算值已更新，请再次核对。','warn');return}
+ $('issueBtn').disabled=true;
+ try{const x=await api('/api/admin/grant',{playerId:p,hostId:h,spend:sp,count:n,manual:$('manualOverride').checked},adminKey);
+ db=x.db;setMsg('issueMsg','已发放 '+n+' 次给 '+p+' × '+h+'，当前剩余 '+x.balance+' 次（全设备同步）。','success');render();renderGrantList();}
+ catch(e){setMsg('issueMsg','发放失败：'+e.message,'warn')}
+ finally{$('issueBtn').disabled=false}
+}
+function renderGrantList(){
+ if(!adminKey){$('voucherList').innerHTML='<p class="muted">管理记录需要先验证管理员密码。</p>';$('adminHistory').innerHTML='<p class="muted">请先登录管理端查看玩家结算记录。</p>';return;}
+ const vals=Object.values(db.accounts||{});
+ const grants=(db.grants||[]).map((g,i)=>({...g,order:i}));
+ $('voucherList').innerHTML='<h2 style="font-size:16px;margin:20px 0 6px">发放抽卡记录（日期＋时间 · 最新在上）</h2>'+
+ (grants.length?groupDay(grants,g=>`<div class="auditRecord"><strong>🎟 发放 ${Number(g.count)||0} 次 · 玩家 ${esc(g.playerId)} × 主播 ${esc(g.hostId)}</strong><div class="auditMeta"><span>核实刷值：${esc(g.spend)}w · ${g.manual?'手动调整':'自动计算'}</span><span class="auditTime">发放日期时间：${esc(fullStamp(g))}</span></div></div>`):'<p class="muted">暂无发放记录；旧版未保存的发放流水无法补回具体日期。</p>')+
+ '<h2 style="font-size:16px;margin:24px 0 6px">账号剩余资格</h2>'+
+ (vals.length?vals.slice().sort((a,b)=>stampMs((b.history||[]).at(-1))-stampMs((a.history||[]).at(-1))).map(v=>`<div class="record"><span>${esc(v.playerId)} × ${esc(v.hostId)}</span><small>剩余 ${v.credits} 次 · 已抽 ${(v.history||[]).length} 次</small></div>`).join(''):'<p class="muted">暂无账号。</p>');
+ // 管理端结算记录：按玩家汇总（不再默认逐抽铺满页面）
+ const accountsWithDraws=vals.filter(v=>(v.history||[]).length);
+ const summaryEntries=accountsWithDraws.map((v,i)=>{
+  const hs=v.history||[];
+  const last=hs.reduce((best,h)=>stampMs(h)>stampMs(best)?h:best,hs[0]);
+  return {...last,account:v,order:i};
+ });
+ $('adminHistory').innerHTML='<h2 style="font-size:17px;margin:16px 0 8px">玩家抽卡汇总（最新在上 · 点击查看详情）</h2>'+
+ groupDay(summaryEntries,entry=>{
+  const v=entry.account,hs=v.history||[],data=summaryData(v);
+  const history=hs.map((h,i)=>({...h,order:i,num:i+1}));
+  return `<details class="adminAcc compactAccount">
+   <summary><div class="compactAccountHeading"><div class="compactAccountName"><span>🃏 玩家：${esc(v.playerName||'未登记')}（${esc(v.playerId)}）</span><span class="compactAccountHost">主播：${esc(v.hostName||'未登记')}（${esc(v.hostId)}）</span></div><span class="compactExpand">点击查看详情 <span class="compactArrow">⌄</span></span></div>
+   <div class="compactAccountStats"><span>共抽 <b>${hs.length}</b> 次</span><span>不同卡图 <b>${data.keepers.length}</b> 款</span><span>重复 <b>${data.repeats.length}</b> 张</span></div>
+   <div class="compactLastDraw">最后抽卡：${esc(fullStamp(entry))}</div></summary>
+   <div class="compactAccountDetails"><div class="receiptHeading">逐抽详情（最新在上）</div>
+   ${groupDay(history,h=>`<div class="compactDrawRow"><img src="${CARD_IMAGES[h.index]}" alt="${esc(TITLES[h.index])}" loading="lazy"><div class="compactDrawInfo"><strong>第 ${h.num} 抽 · ${esc(TITLES[h.index])}</strong><div><span class="level ${rarityClass(h.index)}">${esc(rarityName(h.index))}</span> · ${h.duplicate?'重复 → 碎片 +1':'首次获得'}</div><small>抽卡日期时间：${esc(fullStamp(h))}</small></div></div>`) }
+   <div class="receiptHeading" style="margin-top:20px">玩家结算卡图</div>${summaryPanelForAccount(v)}
+   </div>
+  </details>`;
+ });
+}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>showView(t.dataset.target)));
+function switchAdmin(section){
+ const grants=section==='grants';
+ $('adminGrantSection').classList.toggle('hidden',!grants);
+ $('adminRecordSection').classList.toggle('hidden',grants);
+ $('grantTab').classList.toggle('active',grants);
+ $('recordTab').classList.toggle('active',!grants);
+ if(!grants)renderGrantList();
+}
+$('grantTab').addEventListener('click',()=>switchAdmin('grants'));
+$('recordTab').addEventListener('click',()=>switchAdmin('records'));
+$('viewSettlement').addEventListener('click',()=>showView('settlement'));
+$('backToDraw').addEventListener('click',()=>showView('player'));
+$('downloadReceipt').addEventListener('click',downloadReceiptPNG);
+$('playerName').value='';$('playerId').value='';
+$('enterBtn').addEventListener('click',enter);$('issueBtn').addEventListener('click',issue);
+$('spend').addEventListener('input',refreshCalc);$('manualOverride').addEventListener('change',refreshCalc);
+$('resultModal').addEventListener('click',e=>{if(e.target.id==='resultModal')hideModal()});$('closeResult').addEventListener('click',hideModal);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(adminKey)reloadAdmin().catch(()=>{});else reloadAccount().catch(()=>{});}});
+setInterval(()=>{if(document.hidden)return;if(adminKey)reloadAdmin().catch(()=>{});else reloadAccount().catch(()=>{});},15000);
+api('/api/health').then(()=>{onlineReady=true;onlineNotice('测试服务器已连接 · 数据共享')}).catch(()=>onlineNotice('未连接服务器',true));
+refreshCalc();render();renderGrantList();
+Promise.all(Array.from({length:10},(_,i)=>fetch('/assets/cardback-'+i+'.txt').then(r=>{if(!r.ok)throw Error('素材加载失败');return r.text()}))).then(parts=>{CARD_BACK='data:image/png;base64,'+parts.join('');renderCards();}).catch(e=>onlineNotice('卡背图片未加载：'+e.message,true));
+})();
+</script><div id="onlineStatus" role="status">正在连接测试服务器…</div></body></html>
