@@ -6,7 +6,7 @@ const empty=()=>({accounts:{},grants:[],vouchers:{}}),key=(p,h)=>p+'::'+h,localF
 let data=fs.existsSync(localFile)?JSON.parse(fs.readFileSync(localFile,'utf8')):empty(),queue=Promise.resolve();
 const err=(m,status=400)=>Object.assign(new Error(m),{status}),valid=x=>typeof x==='string'&&x.trim().length>0&&x.length<=100;
 const stamp=()=>{const d=new Date();return {at:d.toISOString(),when:d.toLocaleString('zh-CN',{timeZone:'Asia/Kuala_Lumpur',hour12:false})}};
-const draws=w=>w<5.2?0:1+Math.floor((w-5.2+1e-8)/5);
+const draws=w=>w<5.2?0:Math.floor((w+1e-9)/5);
 const pick=a=>{const seen=new Set(a.history.map(x=>x.index)),p=crypto.randomInt(1e6)/1e6;if(p<.02)return 6;const tier=p<.72?[0,2,5]:[1,3,4],w=tier.map(i=>seen.has(i)?1:1.08);let r=crypto.randomInt(1e6)/1e6*w.reduce((a,b)=>a+b,0);for(let j=0;j<3;j++){r-=w[j];if(r<0)return tier[j]}return tier[2]};
 async function transaction(f){
  if(pool){const c=await pool.connect();try{await c.query('BEGIN');let r=await c.query('SELECT payload FROM app_state WHERE id=1 FOR UPDATE'),d=r.rows.length?r.rows[0].payload:empty();const result=f(d);await c.query('INSERT INTO app_state(id,payload) VALUES(1,$1::jsonb) ON CONFLICT(id) DO UPDATE SET payload=EXCLUDED.payload',[JSON.stringify(d)]);await c.query('COMMIT');return result}catch(e){await c.query('ROLLBACK');throw e}finally{c.release()}}
