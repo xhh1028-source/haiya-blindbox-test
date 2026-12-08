@@ -308,7 +308,6 @@ function hideModal(){
 async function drawFromSlot(slot){
  const a=account();if(drawing||!a||a.credits<=0)return;
  drawing=true;
- drawing=true;
  try{
   const result=await api('/api/draw',{playerId:current.playerId,hostId:current.hostId});
   db.accounts[current.key]=result.account;const {index,duplicate}=result.draw;renderInfo();
@@ -333,7 +332,6 @@ function refreshCalc(){
 async function issue(){
  if(!adminKey){await loginAdmin();if(!adminKey)return;}
  const p=clean($('adminPlayerId').value),h=clean($('adminHostId').value);
- const raw=$('spend').value.trim(),sp=Number(raw),n=Number($('grantCount').value);
  const raw=$('spend').value.trim(),sp=Number(raw),n=Number($('grantCount').value);
  if(!p||!h||raw===''||!Number.isFinite(sp)||sp<0||!Number.isInteger(n)||n<1||n>100){setMsg('issueMsg','请输入双方ID、有效刷值及抽取次数。','warn');return}
  if(!$('manualOverride').checked&&n!==calcDraws(sp)){refreshCalc();setMsg('issueMsg','自动计算值已更新，请再次核对。','warn');return}
