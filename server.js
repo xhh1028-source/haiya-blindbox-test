@@ -27,4 +27,41 @@ async function api(req,res,u){
 }
 const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.webp':'image/webp'};
 const server=http.createServer(async(req,res)=>{try{const u=new URL(req.url,'http://localhost');if(u.pathname.startsWith('/api/'))return await api(req,res,u);const file=path.resolve(PUBLIC,'.'+decodeURIComponent((u.pathname==='/'||u.pathname==='/admin'||u.pathname==='/admin/')?'/index.html':u.pathname));if(!file.startsWith(PUBLIC+path.sep))throw err('路径无效',403);fs.stat(file,(e,st)=>{if(e||!st.isFile()){res.writeHead(404);res.end('Not found');return}res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':'no-cache'});fs.createReadStream(file).pipe(res)})}catch(e){reply(res,e.status||500,{error:e.status?e.message:'服务器错误'})}}).on('error',console.error);
-(async()=>{if(process.env.REQUIRE_DATABASE==='1'&&!pool)throw new Error('DATABASE_URL is required');if(pool){await pool.query('CREATE TABLE IF NOT EXISTS app_state(id integer PRIMARY KEY,payload jsonb NOT NULL)');await pool.query('INSERT INTO app_state VALUES(1,$1::jsonb) ON CONFLICT(id) DO NOTHING',[JSON.stringify(empty())])}if(pool){const reset=await transaction(d=>{if(d.__recordsCleared_20261209)return {alreadyDone:true};const accounts=Object.values(d.accounts||{});let draws=0;for(const a of accounts){draws+=(a.history||[]).length;a.history=[];a.credits=0;}const grants=(d.grants||[]).length;d.grants=[];d.__recordsCleared_20261209=true;return {alreadyDone:false,accounts:accounts.length,draws,grants};});console.log('ONE_TIME_RECORD_CLEAR',JSON.stringify(reset));}if(!ADMIN_KEY)console.warn('ADMIN_KEY not configured');if(!pool)console.warn('Database not configured, local demo only');server.listen(PORT,'0.0.0.0',()=>console.log('HIYA server on '+PORT))})().catch(e=>{console.error(e);process.exit(1)});
+(async()=>{if(process.env.REQUIRE_DATABASE==='1'&&!pool)throw new Error('DATABASE_URL is required');if(pool){await pool.query('CREATE TABLE IF NOT EXISTS app_state(id integer PRIMARY KEY,payload jsonb NOT NULL)');await pool.query('INSERT INTO app_state VALUES(1,$1::jsonb) ON CONFLICT(id) DO NOTHING',[JSON.stringify(empty())])}if(pool){const reset=await transaction(d=>{if(d.__recordsCleared_20261209)return {alreadyDone:true};const accounts=Object.values(d.accounts||{});let draws=0;for(const a of accounts){draws+=(a.history||[]).length;a.history=[];a.credits=0;}const grants=(d.grants||[]).length;d.grants=[];d.__recordsCleared_20261209=true;return {alreadyDone:false,accounts:accounts.length,draws,grants};});console.log('ONE_TIME_RECORD_CLEAR',JSON.stringify(reset));}if(pool&&process.env.HIYA_IMPORT_JSON){
+ const entries=JSON.parse(process.env.HIYA_IMPORT_JSON);
+ if(!Array.isArray(entries)||entries.length<1||entries.length>200)throw new Error('Invalid import list');
+ const pairs=new Set();
+ for(const e of entries){
+   if(![e.playerName,e.playerId,e.hostName,e.hostId].every(valid)||!Number.isFinite(e.spend)||e.spend<5.2)throw new Error('Invalid import entry');
+   const k=key(e.playerId,e.hostId);
+   if(pairs.has(k))throw new Error('Duplicate import pair');
+   pairs.add(k);
+ }
+ const imported=await transaction(d=>{
+   if(d.__import_20261218)return {alreadyDone:true,accounts:entries.length};
+   let created=0,updated=0,granted=0,skipped=0;
+   for(const e of entries){
+     const k=key(e.playerId,e.hostId);
+     if(!d.accounts[k]){
+       d.accounts[k]={playerName:e.playerName,playerId:e.playerId,hostName:e.hostName,hostId:e.hostId,credits:0,history:[]};
+       created++;
+     }else{
+       d.accounts[k].playerName=e.playerName;
+       d.accounts[k].hostName=e.hostName;
+       updated++;
+     }
+     const expected=draws(e.spend);
+     const already=(d.grants||[]).filter(g=>g.playerId===e.playerId&&g.hostId===e.hostId).reduce((sum,g)=>sum+(Number(g.count)||0),0);
+     const additional=Math.max(0,expected-already);
+     if(additional>0){
+       d.accounts[k].credits+=additional;
+       d.grants.push({playerId:e.playerId,hostId:e.hostId,spend:e.spend,count:additional,manual:additional!==expected,source:'batch-20261218',...stamp()});
+       granted+=additional;
+     }else skipped++;
+   }
+   d.__import_20261218=true;
+   return {alreadyDone:false,created,updated,granted,skipped,total:entries.length};
+ });
+ console.log('HIYA_BATCH_IMPORT',JSON.stringify(imported));
+}
+if(!ADMIN_KEY)console.warn('ADMIN_KEY not configured');if(!pool)console.warn('Database not configured, local demo only');server.listen(PORT,'0.0.0.0',()=>console.log('HIYA server on '+PORT))})().catch(e=>{console.error(e);process.exit(1)});
